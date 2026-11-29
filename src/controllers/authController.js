@@ -24,6 +24,7 @@ function configurarCookie(res, token) {
 
 async function cadastrar(req, res) {
     try {
+        console.log('ENTROU NA FUNÇÃO CADASTRAR');
         const { nome, telefone, email, senha } = req.body;
 
         if (!nome || !telefone || !email || !senha) {
@@ -86,6 +87,7 @@ async function cadastrar(req, res) {
 // LOGIN
 async function login(req, res) {
     try {
+        console.log('ENTROU NA FUNÇÃO LOGIN');
         const { email, senha } = req.body;
 
         if (!email || !senha) {

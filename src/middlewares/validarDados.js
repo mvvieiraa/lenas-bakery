@@ -1,12 +1,16 @@
 
 function validarDados(req, res, next) {
+    console.log('MIDDLEWARE ATUALIZADO');
+    console.log('MÉTODO:', req.method);
+    console.log('URL:', req.originalUrl);
+    console.log('BODY:', req.body);
 
     const {
         produto,
         quantidade,
         observacoes,
         dataEntrega
-    } = req.body;
+    } = req.body || {};
 
 
     if (req.method === 'POST') {

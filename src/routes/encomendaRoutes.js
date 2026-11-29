@@ -33,8 +33,8 @@ router.get(
 
 router.put(
     '/encomendas/:id',
-    validarId,
     validarDados,
+    validarId,
     encomendaController.atualizarEncomenda
 );
 

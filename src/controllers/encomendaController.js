@@ -40,11 +40,21 @@ async function criarEncomenda(req, res) {
 }
 
 
+
 async function listarEncomendas(req, res) {
     try {
         const encomendas = await prisma.encomenda.findMany({
             where: {
                 clienteId: req.clienteId
+            },
+            include: {
+                cliente: {
+                    select: {
+                        id: true,
+                        nome: true,
+                        email: true
+                    }
+                }
             }
         });
 
